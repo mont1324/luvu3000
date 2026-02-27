@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#ff9a9e">
+    <meta name="description" content="Happy 1 Month Anniversary Gift 💝">
+    <title>Happy 1 Month Anniversary!</title>
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" as="image" href="https://img5.pic.in.th/file/secure-sv1/ezgif-5331832ebb726c96.gif">
+    <link rel="preload" as="image" href="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5/LpDmM2wSt6Hm5fKJVa/giphy.gif">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'love-pink': '#ff9a9e',
+                        'love-pink-dark': '#ff758c',
+                        'love-peach': '#fad0c4',
+                        'love-purple': '#a18cd1',
+                        'glass-bg': 'rgba(255, 255, 255, 0.65)',
+                        'glass-border': 'rgba(255, 255, 255, 0.9)',
+                        'text-cute': '#5d54a4'
+                    },
+                    fontFamily: {
+                        'cute': ['Nunito', 'sans-serif'],
+                        'hand': ['Pacifico', 'cursive'],
+                        'clean': ['Quicksand', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'cute': '0 10px 25px -5px rgba(255, 154, 158, 0.3), 0 8px 10px -6px rgba(255, 154, 158, 0.1)',
+                        'inner-cute': 'inset 0 2px 4px 0 rgba(255, 255, 255, 0.6)'
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-soft': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Global Cute Styles --- */
+        body {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            font-family: 'Quicksand', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- Gift Box Styles --- */
+        .gift-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gift-container:hover { transform: scale(1.05); }
+        
+        .gift-lid {
+            background: #ff758c;
+            width: 170px;
+            height: 50px;
+            position: absolute;
+            top: -50px;
+            left: -10px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 20;
+            transition: all 0.5s ease-in-out;
+        }
+        .gift-lid::before { /* Ribbon Vert */
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 25px; height: 100%; background: #fad0c4;
+        }
+        .gift-box-body {
+            background: #ff9a9e;
+            width: 150px;
+            height: 150px;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+        .gift-box-body::before { /* Ribbon Vert */
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 25px; height: 100%; background: #fad0c4;
+        }
+        .gift-bow {
+            position: absolute; top: -85px; left: 50%; transform: translateX(-50%);
+            width: 80px; height: 40px; z-index: 25;
+            transition: all 0.5s ease-in-out;
+        }
+        .gift-bow::before, .gift-bow::after {
+            content: ''; position: absolute; width: 40px; height: 40px;
+            border: 5px solid #fad0c4; border-radius: 50%; top: 0;
+        }
+        .gift-bow::before { left: 0; transform: rotate(-15deg); }
+        .gift-bow::after { right: 0; transform: rotate(15deg); }
+
+        /* Gift Open Animation */
+        .open-box .gift-lid { transform: translateY(-120px) rotate(-10deg); opacity: 0; }
+        .open-box .gift-bow { transform: translateY(-120px) translateX(-50%) rotate(-10deg); opacity: 0; }
+        .open-box .gift-box-body { transform: translateY(100px); opacity: 0; transition: all 0.5s ease-in-out; }
+
+        /* --- Envelope Styles --- */
+        .envelope-container {
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        .envelope-container:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 280px;
+            height: 180px;
+        }
+
+        .envelope-front {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fff9f5 0%, #fffbf8 100%);
+            border: 3px solid #ff9a9e;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.3);
+            z-index: 10;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .envelope-flap-front {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #ff758c 100%);
+            border-radius: 8px 8px 0 0;
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.5);
+        }
+
+        .envelope-address {
+            position: relative;
+            z-index: 5;
+            padding-top: 20px;
+        }
+
+        .envelope-address p {
+            margin: 0;
+        }
+
+        .envelope-stamp {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border: 2px dashed #ff9a9e;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 6;
+            transform: rotate(-15deg);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fad0c4 0%, #ff9a9e 100%);
+            border: 3px solid #ff9a9e;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.3);
+            z-index: 20;
+            transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            animation: envFlap 4s ease-in-out infinite;
+        }
+
+        @keyframes envFlap {
+            0%, 100% { transform: rotateX(0deg); }
+            50% { transform: rotateX(-15deg); }
+        }
+
+        /* Open Envelope Animation */
+        .open-envelope .envelope-front {
+            transform: translateY(20px) scale(0.95);
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .open-envelope .envelope-flap {
+            transform: rotateX(120deg);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 1.2s ease-in-out;
+        }
+
+        /* --- Glassmorphism & UI --- */
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.58) 100%);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 3px solid rgba(255,255,255,0.95);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12), inset 0 0 30px rgba(255,255,255,0.6), inset 0 1px 1px rgba(255,255,255,0.8);
+        }
+
+        .glass-btn {
+            background: rgba(255,255,255,0.6);
+            border: 2px solid rgba(255,255,255,0.8);
+            box-shadow: 0 4px 6px rgba(50,50,93,0.11), 0 1px 3px rgba(0,0,0,0.08), inset 0 1px 2px rgba(255,255,255,0.5);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+        }
+        .glass-btn:hover {
+            background: rgba(255,255,255,0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px rgba(50,50,93,0.2), 0 1px 3px rgba(0,0,0,0.12), inset 0 1px 2px rgba(255,255,255,0.6);
+        }
+        .glass-btn:active { transform: scale(0.95) !important; background: rgba(255,255,255,0.9); }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+
+        .shake-error { 
+            animation: shake 0.4s ease-in-out; 
+            border-color: #ff6b6b !important; 
+            background: linear-gradient(135deg, rgba(255,107,107,0.2) 0%, rgba(255,154,158,0.15) 100%) !important;
+            box-shadow: 0 25px 50px rgba(255,107,107,0.5), inset 0 0 40px rgba(255,255,255,0.6) !important;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotateZ(0deg); }
+            20%, 60% { transform: translateX(-10px) rotateZ(-1deg); }
+            40%, 80% { transform: translateX(10px) rotateZ(1deg); }
+        }
+
+        /* --- Background Hearts --- */
+        .bg-hearts { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -1; }
+        .bg-hearts li {
+            position: absolute; display: block; list-style: none; width: 20px; height: 20px;
+            background: rgba(255, 255, 255, 0.5); border-radius: 50%;
+            animation: animate-hearts 20s linear infinite; bottom: -150px;
+            clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+        }
+        .bg-hearts li:nth-child(1){ left: 25%; width: 40px; height: 40px; animation-delay: 0s; opacity: 0.4; }
+        .bg-hearts li:nth-child(2){ left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; opacity: 0.6; }
+        .bg-hearts li:nth-child(3){ left: 70%; width: 50px; height: 50px; animation-delay: 4s; opacity: 0.3; }
+        .bg-hearts li:nth-child(4){ left: 40%; width: 30px; height: 30px; animation-delay: 0s; animation-duration: 18s; opacity: 0.5;}
+        .bg-hearts li:nth-child(5){ left: 65%; width: 20px; height: 20px; animation-delay: 0s; opacity: 0.7;}
+        .bg-hearts li:nth-child(6){ left: 85%; width: 45px; height: 45px; animation-delay: 3s; opacity: 0.4;}
+        @keyframes animate-hearts {
+            0%{ transform: translateY(0) rotate(0deg); opacity: 0; }
+            20%{ opacity: 0.8; }
+            100%{ transform: translateY(-1000px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Utilities */
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .lock-title {
+            background: linear-gradient(135deg, #ff758c 0%, #a18cd1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            text-shadow: 0 2px 8px rgba(255, 117, 140, 0.3);
+        }
+        
+        .tab-btn { 
+            position: relative; 
+            z-index: 1; 
+            transition: all 0.3s ease; 
+            border-radius: 999px;
+        }
+        .tab-active { 
+            color: white !important; 
+            font-weight: 700; 
+            text-shadow: 0 2px 8px rgba(255,117,140,0.5), 0 1px 3px rgba(0,0,0,0.2);
+            transform: scale(1.05);
+        }
+        .tab-indicator {
+            position: absolute; 
+            top: 2px; 
+            left: 2px; 
+            height: calc(100% - 4px);
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border-radius: 999px; 
+            z-index: 0; 
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 20px rgba(255, 154, 158, 0.6), inset 0 2px 4px rgba(255,255,255,0.5);
+        }
+
+        /* Gallery */
+        .gallery-scroll {
+            display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.5rem; padding: 1rem;
+        }
+        .gallery-item {
+            flex: 0 0 85%; scroll-snap-align: center; position: relative;
+        }
+        .image-frame {
+            aspect-ratio: 3 / 4; width: 100%; overflow: hidden; border-radius: 1.5rem;
+            border: 4px solid white; box-shadow: var(--cute); background: white;
+        }
+        .image-fit { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+        
+        /* Tab Content Transitions */
+        .tab-content { transition: opacity 0.4s ease, transform 0.4s ease; opacity: 1; transform: translateY(0); }
+        .tab-content.hidden { display: none !important; opacity: 0; transform: translateY(10px); }
+        
+        /* Image Loading States */
+        .image-loading { background: linear-gradient(90deg, rgba(255,255,255,0.2) 25%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.2) 75%); background-size: 200% 100%; animation: loading 2s infinite; }
+        @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        
+        /* Better Focus States */
+        button:focus-visible { outline: 2px solid #ff758c; outline-offset: 2px; }
+        
+        /* Cute Lock Screen Styles */
+        .cute-lock-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        .cute-num-btn {
+            border: 3px solid rgba(255,255,255,0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cute-num-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cute-num-btn:hover::before {
+            left: 100%;
+        }
+        
+        .cute-num-btn:disabled {
+            opacity: 0.4 !important;
+            cursor: not-allowed !important;
+            transform: scale(1) !important;
+        }
+        
+        .cute-num-btn:disabled::before {
+            display: none;
+        }
+        
+        /* Enhanced dot styles */
+        .dot.filled {
+            background: linear-gradient(135deg, #ff758c 0%, #ff9a9e 100%) !important;
+            border-color: #ff758c !important;
+            transform: scale(1.2);
+            box-shadow: 0 6px 12px rgba(255,117,140,0.6), inset 0 2px 4px rgba(255,255,255,0.8) !important;
+        }
+        
+        /* Safe Area Padding for Notch Devices */
+        @supports (padding: max(0px)) { body { padding-left: max(0px, env(safe-area-inset-left)); padding-right: max(0px, env(safe-area-inset-right)); padding-top: max(0px, env(safe-area-inset-top)); padding-bottom: max(0px, env(safe-area-inset-bottom)); } }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+
+    <ul class="bg-hearts">
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-sleepy-cat-135.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="voice-message" type="audio/mpeg">
+        <source src="your-voice.mp3" type="audio/mpeg">
+    </audio>
+    
+    <button onclick="toggleMusic()" class="absolute top-6 right-6 z-50 glass-btn w-12 h-12 rounded-full flex items-center justify-center text-love-pink-dark shadow-cute hover:scale-105 transition animate-pulse-soft">
+        <i id="music-icon" class="fas fa-music text-xl"></i>
+    </button>
+
+    <div id="intro-screen" class="absolute inset-0 z-50 flex flex-col items-center justify-center transition-all duration-700 p-4">
+        <!-- Floating decorative elements -->
+        <div class="absolute top-16 left-8 text-4xl animate-float" style="animation-delay: 0s; animation-duration: 3s;">💖</div>
+        <div class="absolute top-24 right-12 text-3xl animate-float" style="animation-delay: 1s; animation-duration: 4s;">✨</div>
+        <div class="absolute bottom-24 left-16 text-3xl animate-float" style="animation-delay: 2s; animation-duration: 3.5s;">💕</div>
+        <div class="absolute bottom-32 right-8 text-4xl animate-float" style="animation-delay: 1.5s; animation-duration: 4.5s;">💝</div>
+        <div class="absolute top-1/2 left-4 text-2xl animate-float" style="animation-delay: 0.5s; animation-duration: 5s;">🌸</div>
+        <div class="absolute top-1/2 right-4 text-2xl animate-float" style="animation-delay: 2.5s; animation-duration: 4s;">🌺</div>
+        
+        <div class="mb-10 text-center relative z-10">
+            <div class="flex items-center justify-center gap-3 mb-3">
+                <span class="text-5xl animate-bounce" style="animation-delay: 0s;">💌</span>
+                <h1 class="font-hand text-6xl text-white drop-shadow-2xl mb-2" style="text-shadow: 0 4px 20px rgba(255,117,140,0.6), 0 2px 10px rgba(0,0,0,0.3);">Mail for You</h1>
+                <span class="text-5xl animate-bounce" style="animation-delay: 0.2s;">💌</span>
+            </div>
+            <p class="text-white text-xl font-cute font-bold drop-shadow-lg flex items-center justify-center gap-2">
+                <span class="text-2xl animate-pulse">✨</span>
+                <span>A special delivery...</span>
+                <span class="text-2xl animate-pulse" style="animation-delay: 0.5s;">✨</span>
+            </p>
+        </div>
+
+        <!-- Enhanced Envelope Design -->
+        <div class="envelope-container cursor-pointer transform hover:scale-105 transition-transform duration-300" onclick="openGift()" style="filter: drop-shadow(0 25px 50px rgba(255,154,158,0.5));">
+            <!-- Envelope Body -->
+            <div class="envelope-body">
+                <div class="envelope-front">
+                    <div class="envelope-flap-front"></div>
+                    <div class="envelope-address">
+                        <p class="text-sm font-cute font-bold text-gray-800 flex items-center gap-2">
+                            <span class="text-lg">💕</span>
+                            <span>To: My Favorite Person</span>
+                        </p>
+                        <p class="text-xs font-cute text-gray-700 mt-2 flex items-center gap-2">
+                            <span class="text-base">❤️</span>
+                            <span>From: Your Admirer</span>
+                        </p>
+                    </div>
+                    <div class="envelope-stamp" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); border: 3px dashed #ff758c;">
+                        <span class="text-3xl">💝</span>
+                    </div>
+                </div>
+                <div class="envelope-flap" id="intro-flap"></div>
+            </div>
+        </div>
+
+        <div class="mt-16 flex flex-col items-center gap-4">
+            <p class="font-hand text-4xl text-white font-bold animate-pulse drop-shadow-2xl flex items-center gap-3" style="text-shadow: 0 4px 15px rgba(255,117,140,0.6);">
+                <span class="text-3xl">✨</span>
+                <span>Open the mail!</span>
+                <span class="text-3xl">✨</span>
+            </p>
+            <div class="flex gap-3 justify-center">
+                <span class="text-4xl animate-bounce" style="animation-delay: 0s;">💌</span>
+                <span class="text-4xl animate-bounce" style="animation-delay: 0.2s;">💌</span>
+                <span class="text-4xl animate-bounce" style="animation-delay: 0.4s;">💌</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="lock-screen" class="absolute inset-0 z-40 flex flex-col items-center justify-center transition-all duration-700 p-4 hidden opacity-0">
+        <!-- Floating decorative hearts -->
+        <div class="absolute top-10 left-10 text-3xl animate-float" style="animation-delay: 0s; animation-duration: 3s;">💖</div>
+        <div class="absolute top-20 right-16 text-2xl animate-float" style="animation-delay: 1s; animation-duration: 4s;">💕</div>
+        <div class="absolute bottom-32 left-20 text-2xl animate-float" style="animation-delay: 2s; animation-duration: 3.5s;">✨</div>
+        <div class="absolute bottom-40 right-12 text-3xl animate-float" style="animation-delay: 1.5s; animation-duration: 4.5s;">💝</div>
+        
+        <div class="cute-lock-panel relative p-10 rounded-[50px] w-full max-w-sm flex flex-col items-center animate-float shadow-cute" style="background: linear-gradient(135deg, rgba(255,182,193,0.95) 0%, rgba(255,192,203,0.9) 50%, rgba(255,218,225,0.95) 100%); border: 4px solid rgba(255,255,255,0.8); box-shadow: 0 25px 50px rgba(255,154,158,0.4), inset 0 0 40px rgba(255,255,255,0.6);">
+            
+            <!-- Cute header with multiple hearts -->
+            <div class="flex items-center gap-2 mb-3">
+                <span class="text-4xl animate-bounce" style="animation-delay: 0s;">💕</span>
+                <div class="mb-2 text-7xl text-love-pink drop-shadow-lg animate-bounce-slow" style="filter: drop-shadow(0 4px 8px rgba(255,117,140,0.5));">
+                    ❤️
+                </div>
+                <span class="text-4xl animate-bounce" style="animation-delay: 0.2s;">💕</span>
+            </div>
+            
+            <h1 class="font-hand text-4xl mb-2 text-text-cute lock-title" style="text-shadow: 0 2px 10px rgba(255,117,140,0.4);">💕 Tee rak! 💕</h1>
+            <p class="text-base mb-2 text-gray-700 font-bold flex items-center gap-2">
+                <span class="text-xl">💌</span>
+                <span>What's our special date?</span>
+                <span class="text-xl">💌</span>
+            </p>
+
+            <p id="attempts-message" class="text-sm mb-4 font-bold hidden px-4 py-2 rounded-full"></p>
+
+            <!-- Cute dots with hearts -->
+            <div class="flex gap-4 mb-8 items-center justify-center" id="dots-container">
+                <div class="relative">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-br from-pink-200 to-pink-300 border-3 border-white transition-all duration-300 dot shadow-lg" style="box-shadow: 0 4px 8px rgba(255,154,158,0.4), inset 0 2px 4px rgba(255,255,255,0.8);"></div>
+                    <span class="absolute -top-1 -right-1 text-xs">💖</span>
+                </div>
+                <div class="relative">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-br from-pink-200 to-pink-300 border-3 border-white transition-all duration-300 dot shadow-lg" style="box-shadow: 0 4px 8px rgba(255,154,158,0.4), inset 0 2px 4px rgba(255,255,255,0.8);"></div>
+                    <span class="absolute -top-1 -right-1 text-xs">💖</span>
+                </div>
+                <div class="relative">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-br from-pink-200 to-pink-300 border-3 border-white transition-all duration-300 dot shadow-lg" style="box-shadow: 0 4px 8px rgba(255,154,158,0.4), inset 0 2px 4px rgba(255,255,255,0.8);"></div>
+                    <span class="absolute -top-1 -right-1 text-xs">💖</span>
+                </div>
+                <div class="relative">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-br from-pink-200 to-pink-300 border-3 border-white transition-all duration-300 dot shadow-lg" style="box-shadow: 0 4px 8px rgba(255,154,158,0.4), inset 0 2px 4px rgba(255,255,255,0.8);"></div>
+                    <span class="absolute -top-1 -right-1 text-xs">💖</span>
+                </div>
+            </div>
+
+            <!-- Cute colorful keypad -->
+            <div class="grid grid-cols-3 gap-3 w-full px-2">
+                <button onclick="pressKey('1')" class="cute-num-btn w-20 h-20 rounded-2xl text-3xl font-cute font-bold text-white hover:scale-110 active:scale-95 transition-all duration-200" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); box-shadow: 0 8px 16px rgba(255,154,158,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">1</button>
+                <button onclick="pressKey('2')" class="cute-num-btn w-20 h-20 rounded-2xl text-3xl font-cute font-bold text-white hover:scale-110 active:scale-95 transition-all duration-200" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); box-shadow: 0 8px 16px rgba(255,154,158,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">2</button>
+                <button onclick="pressKey('3')" class="cute-num-btn w-20 h-20 rounded-2xl text-3xl font-cute font-bold text-white hover:scale-110 active:scale-95 transition-all duration-200" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); box-shadow: 0 8px 16px rgba(255,154,158,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">3</button>
+                <button onclick="pressKey('4')" class="cute-num-btn w-20 h-20 rounded-2xl text-3xl font-cute font-bold text-white hover:scale-110 active:scale-95 transition-all duration-200" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); box-shadow: 0 8px 16px rgba(161,140,209,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">4</button>
+                <button onclick="pressKey('5')" class="cute-num-btn w-20 h-20 rounded-2xl text-3xl font-cute font-bold text-white hover:scale-110 active:scale-95 transition-all duration-200" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); box-shadow: 0 8px 16px rgba(161,140,209,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">5</button>
+                <button onclick="pressKey('6')" class="cute-num-btn w-20 h-20 rounded-2xl text-3xl font-cute font-bold text-white hover:scale-110 active:scale-95 transition-all duration-200" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); box-shadow: 0 8px 16px rgba(161,140,209,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">6</button>
+                <button onclick="pressKey('7')" class="cute-num-btn w-20 h-20 rounded-2xl text-3xl font-cute font-bold text-white hover:scale-110 active:scale-95 transition-all duration-200" style="background: linear-gradient(135deg, #ff758c 0%, #ff9a9e 100%); box-shadow: 0 8px 16px rgba(255,117,140,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">7</button>
+                <button onclick="pressKey('8')" class="cute-num-btn w-20 h-20 rounded-2xl text-3xl font-cute font-bold text-white hover:scale-110 active:scale-95 transition-all duration-200" style="background: linear-gradient(135deg, #ff758c 0%, #ff9a9e 100%); box-shadow: 0 8px 16px rgba(255,117,140,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">8</button>
+                <button onclick="pressKey('9')" class="cute-num-btn w-20 h-20 rounded-2xl text-3xl font-cute font-bold text-white hover:scale-110 active:scale-95 transition-all duration-200" style="background: linear-gradient(135deg, #ff758c 0%, #ff9a9e 100%); box-shadow: 0 8px 16px rgba(255,117,140,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">9</button>
+                <div class="w-20"></div>
+                <button onclick="pressKey('0')" class="cute-num-btn w-20 h-20 rounded-2xl text-3xl font-cute font-bold text-white hover:scale-110 active:scale-95 transition-all duration-200" style="background: linear-gradient(135deg, #fad0c4 0%, #ff9a9e 100%); box-shadow: 0 8px 16px rgba(250,208,196,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">0</button>
+                <button onclick="deleteKey()" class="cute-num-btn w-20 h-20 rounded-2xl text-2xl text-white hover:scale-110 active:scale-95 transition-all duration-200 flex items-center justify-center" style="background: linear-gradient(135deg, #ff6b9d 0%, #ff758c 100%); box-shadow: 0 8px 16px rgba(255,107,157,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">
+                    <i class="fas fa-backspace"></i>
+                </button>
+            </div>
+            
+            <!-- Cute bottom decoration -->
+            <div class="mt-6 flex gap-2">
+                <span class="text-xl animate-pulse">✨</span>
+                <span class="text-sm text-gray-600 font-bold">Enter our date</span>
+                <span class="text-xl animate-pulse" style="animation-delay: 0.5s;">✨</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-app" class="hidden relative w-full h-full max-w-md overflow-hidden sm:rounded-[3rem] sm:h-[90vh] sm:border-4 sm:my-10 transition-all duration-500 opacity-0 scale-95" style="background: linear-gradient(135deg, rgba(255,182,193,0.98) 0%, rgba(255,192,203,0.95) 50%, rgba(255,218,225,0.98) 100%); border-color: rgba(255,255,255,0.9); box-shadow: 0 30px 60px rgba(255,154,158,0.5), inset 0 0 50px rgba(255,255,255,0.6); backdrop-filter: blur(20px);">
+        
+        <div class="h-48 relative overflow-hidden rounded-t-[3rem]" style="background: linear-gradient(135deg, rgba(255,182,193,0.9) 0%, rgba(255,192,203,0.85) 100%);">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5Z3Z5/LpDmM2wSt6Hm5fKJVa/giphy.gif" class="w-full h-full object-cover opacity-85" alt="Cute Header">
+            <div class="absolute inset-0 bg-gradient-to-t from-pink-100 via-pink-50/80 to-transparent flex items-end justify-center pb-6">
+                <div class="flex items-center gap-3">
+                    <span class="text-4xl animate-bounce" style="animation-delay: 0s;">💕</span>
+                    <h2 class="font-hand text-5xl text-love-pink-dark drop-shadow-lg" style="text-shadow: 0 3px 15px rgba(255,117,140,0.5);">love u!</h2>
+                    <span class="text-4xl animate-bounce" style="animation-delay: 0.2s;">💕</span>
+                </div>
+            </div>
+            <!-- Decorative hearts -->
+            <div class="absolute top-4 left-4 text-2xl animate-float" style="animation-delay: 0s;">💖</div>
+            <div class="absolute top-6 right-6 text-xl animate-float" style="animation-delay: 1s;">✨</div>
+        </div>
+
+        <div class="relative p-2 mx-4 mt-3 rounded-full shadow-lg flex justify-between items-center" style="background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(255,240,245,0.8) 100%); border: 3px solid rgba(255,255,255,0.9); box-shadow: 0 8px 20px rgba(255,154,158,0.3), inset 0 2px 4px rgba(255,255,255,0.8);">
+            <div id="tab-indicator" class="tab-indicator w-1/3 rounded-full" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); box-shadow: 0 6px 15px rgba(255,154,158,0.5), inset 0 1px 2px rgba(255,255,255,0.4);"></div>
+            
+            <button onclick="switchTab(0, 'home')" class="tab-btn w-1/3 py-3 text-gray-500 font-bold font-cute transition-all duration-300 text-center tab-active relative z-10">
+                <span class="text-lg">💕</span> <span>Us</span>
+            </button>
+            <button onclick="switchTab(1, 'gallery')" class="tab-btn w-1/3 py-3 text-gray-500 font-bold font-cute transition-all duration-300 text-center relative z-10">
+                <span class="text-lg">📸</span> <span>Pics</span>
+            </button>
+            <button onclick="switchTab(2, 'letter')" class="tab-btn w-1/3 py-3 text-gray-500 font-bold font-cute transition-all duration-300 text-center relative z-10">
+                <span class="text-lg">💌</span> <span>Note</span>
+            </button>
+        </div>
+
+        <div class="p-6 h-[calc(100%-14rem)] overflow-y-auto hide-scroll pb-24 relative">
+
+            <div id="tab-home" class="tab-content space-y-5">
+                <div class="text-center p-7 rounded-[2.5rem] shadow-xl animate-float relative overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,240,245,0.9) 100%); border: 4px solid rgba(255,255,255,0.8); box-shadow: 0 20px 40px rgba(255,154,158,0.4), inset 0 0 30px rgba(255,255,255,0.6);">
+                    <div class="absolute top-2 right-2 text-2xl animate-pulse">✨</div>
+                    <div class="absolute bottom-2 left-2 text-xl animate-pulse" style="animation-delay: 0.5s;">💖</div>
+                    <div class="w-36 h-36 mx-auto rounded-full p-2 bg-gradient-to-tr from-love-pink via-love-purple to-love-peach shadow-2xl mb-5 relative" style="box-shadow: 0 15px 30px rgba(255,154,158,0.5);">
+                        <img src="https://img5.pic.in.th/file/secure-sv1/ezgif-5331832ebb726c96.gif" class="w-full h-full rounded-full object-cover border-4 border-white">
+                        <div class="absolute bottom-0 right-0 bg-green-400 w-7 h-7 rounded-full border-4 border-white shadow-lg"></div>
+                        <div class="absolute -top-1 -right-1 text-2xl animate-bounce">💕</div>
+                    </div>
+                    <h3 class="font-hand text-3xl text-text-cute mb-2" style="text-shadow: 0 2px 8px rgba(255,117,140,0.3);">My Favorite Girl 💖</h3>
+                    <p class="text-sm text-love-pink-dark font-bold tracking-wider uppercase flex items-center justify-center gap-2">
+                        <span>✨</span>
+                        <span>Official since 6 Dec 2025</span>
+                        <span>✨</span>
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-r from-love-peach via-love-pink to-love-purple p-7 rounded-[2.5rem] flex items-center justify-between text-white shadow-xl transform rotate-1 relative overflow-hidden" style="box-shadow: 0 20px 40px rgba(255,154,158,0.5), inset 0 2px 4px rgba(255,255,255,0.4);">
+                    <div class="absolute top-2 left-2 text-3xl opacity-30 animate-pulse">💕</div>
+                    <div class="absolute bottom-2 right-2 text-2xl opacity-30 animate-pulse" style="animation-delay: 0.5s;">❤️</div>
+                    <div class="relative z-10">
+                        <p class="text-sm font-bold opacity-95 mb-2 tracking-wide flex items-center gap-2">
+                            <span class="text-lg">⏱</span>
+                            <span>LIVE COUNTER</span>
+                        </p>
+                        <div id="liveCounter" class="text-base font-cute font-black" style="line-height: 1.4; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">Loading...</div>
+                    </div>
+                    <div class="text-5xl filter drop-shadow-lg relative z-10 animate-bounce-slow">💕</div>
+                </div>
+
+                <!-- Months Format -->
+                <div class="p-6 rounded-[2rem] text-center relative overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,240,245,0.85) 100%); border: 3px solid rgba(255,255,255,0.8); box-shadow: 0 15px 30px rgba(255,154,158,0.3), inset 0 0 20px rgba(255,255,255,0.5);">
+                    <div class="absolute top-1 right-2 text-xl animate-pulse">💖</div>
+                    <p id="monthFormat" class="text-lg font-cute font-bold text-love-pink-dark relative z-10">Loading...</p>
+                </div>
+
+                <!-- Next Anniversary -->
+                <div class="p-6 rounded-[2rem] text-center relative overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,240,245,0.85) 100%); border: 3px solid rgba(255,255,255,0.8); box-shadow: 0 15px 30px rgba(255,154,158,0.3), inset 0 0 20px rgba(255,255,255,0.5);">
+                    <div class="absolute top-1 left-2 text-xl animate-pulse" style="animation-delay: 0.3s;">✨</div>
+                    <p id="nextAnniversary" class="text-lg font-cute font-bold text-love-pink-dark relative z-10">Loading...</p>
+                </div>
+
+                <!-- Voice Message Button -->
+                <button id="voice-btn" onclick="playVoiceMessage()" class="w-full py-5 rounded-[2rem] text-lg font-cute font-bold text-white hover:scale-105 transition-all duration-200 active:scale-95 relative overflow-hidden" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); border: 3px solid rgba(255,255,255,0.6); box-shadow: 0 15px 30px rgba(255,154,158,0.4), inset 0 2px 4px rgba(255,255,255,0.5);">
+                    <span class="text-2xl mr-2">🎙</span>
+                    <span>Play My Voice</span>
+                    <span class="text-2xl ml-2">💕</span>
+                </button>
+
+                <!-- Waveform Animation -->
+                <div id="waveform" class="hidden flex justify-center items-center gap-2 p-6 rounded-2xl" style="background: linear-gradient(135deg, rgba(255,200,210,0.3) 0%, rgba(255,215,225,0.2) 100%);">
+                    <span class="animate-bounce" style="animation-delay: 0s; width: 4px; height: 25px; background: linear-gradient(to top, #ff758c, #ff9a9e); border-radius: 4px; box-shadow: 0 2px 8px rgba(255,117,140,0.4);"></span>
+                    <span class="animate-bounce" style="animation-delay: 0.1s; width: 4px; height: 35px; background: linear-gradient(to top, #ff9a9e, #fad0c4); border-radius: 4px; box-shadow: 0 2px 8px rgba(255,154,158,0.4);"></span>
+                    <span class="animate-bounce" style="animation-delay: 0.2s; width: 4px; height: 30px; background: linear-gradient(to top, #ff758c, #ff9a9e); border-radius: 4px; box-shadow: 0 2px 8px rgba(255,117,140,0.4);"></span>
+                    <span class="animate-bounce" style="animation-delay: 0.3s; width: 4px; height: 40px; background: linear-gradient(to top, #ff9a9e, #fad0c4); border-radius: 4px; box-shadow: 0 2px 8px rgba(255,154,158,0.4);"></span>
+                    <span class="animate-bounce" style="animation-delay: 0.4s; width: 4px; height: 25px; background: linear-gradient(to top, #ff758c, #ff9a9e); border-radius: 4px; box-shadow: 0 2px 8px rgba(255,117,140,0.4);"></span>
+                </div>
+
+                <!-- Secret Message -->
+                <div id="secretReveal" class="hidden p-7 rounded-[2rem] text-center relative overflow-hidden" style="background: linear-gradient(135deg, rgba(255,200,210,0.9) 0%, rgba(255,215,225,0.85) 100%); border: 4px solid rgba(255,154,158,0.6); box-shadow: 0 20px 40px rgba(255,154,158,0.4), inset 0 0 30px rgba(255,255,255,0.6);">
+                    <div class="absolute top-2 left-2 text-2xl animate-pulse">💌</div>
+                    <div class="absolute bottom-2 right-2 text-2xl animate-pulse" style="animation-delay: 0.5s;">❤️</div>
+                    <p class="text-lg font-hand font-bold text-love-pink-dark animate-pulse relative z-10" style="text-shadow: 0 2px 8px rgba(255,117,140,0.3);">💌 You unlocked my forever love ❤️</p>
+                </div>
+                <p class="text-center text-gray-700 font-hand text-base mt-6 italic flex items-center justify-center gap-2" style="letter-spacing: 0.3px; text-shadow: 0 1px 3px rgba(255,255,255,0.8);">
+                    <span class="text-xl">✨</span>
+                    <span>"Every day with you is my new favorite day."</span>
+                    <span class="text-xl">✨</span>
+                </p>
+            </div>
+
+            <div id="tab-gallery" class="tab-content hidden pt-2">
+                <div class="text-center mb-6">
+                    <p class="font-hand text-4xl text-love-pink-dark mb-3 flex items-center justify-center gap-3" style="text-shadow: 0 2px 10px rgba(255,117,140,0.3);">
+                        <span class="text-3xl animate-bounce" style="animation-delay: 0s;">📸</span>
+                        <span>Our Memory Lane</span>
+                        <span class="text-3xl animate-bounce" style="animation-delay: 0.2s;">✨</span>
+                    </p>
+                    <p class="text-center font-cute text-sm text-gray-600 font-bold flex items-center justify-center gap-2">
+                        <span>💕</span>
+                        <span>(Swipe to see more!)</span>
+                        <span>💕</span>
+                    </p>
+                </div>
+                
+                <div class="gallery-scroll hide-scroll" id="gallery-container" role="region" aria-label="Photo gallery">
+                    </div>
+            </div>
+
+            <div id="tab-letter" class="tab-content hidden h-full flex flex-col items-center justify-center pt-6">
+                <div class="relative w-full max-w-xs cursor-pointer group perspective" onclick="toggleLetter()">
+                    <div id="envelope-front" class="relative z-20 bg-gradient-to-b from-love-pink via-love-pink-dark to-love-pink h-48 rounded-b-[2rem] shadow-2xl flex items-center justify-center transition-all duration-500 border-t-4 border-pink-200" style="box-shadow: 0 20px 40px rgba(255,154,158,0.5), inset 0 0 30px rgba(255,255,255,0.3);">
+                        <div class="absolute top-0 w-full h-0 border-l-[160px] border-l-transparent border-r-[160px] border-r-transparent border-t-[120px] border-t-pink-200 rounded-t-lg origin-top transition-transform duration-700 ease-in-out" id="envelope-flap" style="transform-style: preserve-3d; z-index: 30; filter: drop-shadow(0 4px 8px rgba(255,154,158,0.3));"></div>
+                        <div class="flex items-center gap-3 mt-10 relative z-10">
+                            <span class="text-4xl animate-bounce" style="animation-delay: 0s;">💌</span>
+                            <i class="fas fa-heart text-white text-6xl animate-bounce-slow filter drop-shadow-lg"></i>
+                            <span class="text-4xl animate-bounce" style="animation-delay: 0.2s;">💌</span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-xl opacity-60 animate-pulse">✨</div>
+                        <div class="absolute bottom-4 right-4 text-xl opacity-60 animate-pulse" style="animation-delay: 0.5s;">💖</div>
+                    </div>
+                    
+                    <div id="paper" class="absolute top-2 left-4 right-4 bg-white h-56 p-6 shadow-xl transition-all duration-700 z-20 rounded-[1.5rem] -translate-y-4 opacity-0 flex items-center" style="box-shadow: 0 20px 40px rgba(255,154,158,0.4), inset 0 0 20px rgba(255,240,245,0.5);">
+                        <div class="h-full w-full border-3 border-love-pink border-dashed rounded-xl p-5 overflow-y-auto hide-scroll relative" style="background: linear-gradient(135deg, rgba(255,240,245,0.6) 0%, rgba(255,250,250,0.8) 100%);">
+                            <div class="absolute top-2 right-2 text-xl opacity-40">💕</div>
+                            <div class="absolute bottom-2 left-2 text-lg opacity-40">❤️</div>
+                            <h3 class="font-hand text-3xl text-love-pink-dark mb-4 text-center relative z-10" style="text-shadow: 0 2px 8px rgba(255,117,140,0.2);">Happy 1 Month! 💖</h3>
+                            <p class="font-clean font-semibold text-gray-700 leading-relaxed text-center relative z-10">
+                                Happy 1 month anniversary nakub babe ก็ขอบคุณที่ทำให้ผู้ชายคนนี้ยิ้มได้ในวันที่ท้อหรือผิดหวัง ขอบคุณที่เป็นsafezoneของเค้า ขอบคุณที่ทำให้ทุกวันเป็นวันที่พิเศษ เเละก็อยู่กับเค้าไปนานๆนะคับ luv u ❤️❤️
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-20 text-center text-base text-love-pink-dark font-bold animate-pulse flex items-center justify-center gap-2" style="text-shadow: 0 2px 8px rgba(255,117,140,0.3);">
+                    <span class="text-xl">✨</span>
+                    <span>Tap the envelope to open!</span>
+                    <span class="text-xl">✨</span>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
